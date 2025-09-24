@@ -1,0 +1,23 @@
+version: '3'
+services:
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    networks:
+      - testnetwork
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:5
+    ports:
+      - "3005:27017"
+    volumes:
+      - testvolume:/data/base
+    networks:
+      - testnetwork
+volumes:
+  testvolume:
+networks:
+  testnetwork:
+  
